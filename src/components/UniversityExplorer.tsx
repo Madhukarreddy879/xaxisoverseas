@@ -7,6 +7,12 @@ import { universities } from '@/data/ukData';
 import { useCounselling } from './CounsellingContext';
 
 const filters = ['All', 'Russell Group', 'London', 'MOI Friendly', 'Jan Intake', 'May Intake'] as const;
+type SortMode = 'featured' | 'tuition-asc' | 'az';
+
+function minTuition(tuition: string): number {
+  const m = tuition.match(/£([\d,]+)/);
+  return m ? Number(m[1].replace(/,/g, '')) : Number.MAX_SAFE_INTEGER;
+}
 
 function QuerySync({ onQuery }: { onQuery: (q: string) => void }) {
   const searchParams = useSearchParams();
@@ -20,22 +26,28 @@ function QuerySync({ onQuery }: { onQuery: (q: string) => void }) {
 export default function UniversityExplorer() {
   const [q, setQ] = useState('');
   const [f, setF] = useState<(typeof filters)[number]>('All');
+  const [sort, setSort] = useState<SortMode>('featured');
   const { openModal } = useCounselling();
 
-  const list = useMemo(
-    () =>
-      universities.filter((u) => {
-        const text = `${u.name} ${u.city} ${u.courses.join(' ')}`.toLowerCase();
-        if (q && !text.includes(q.toLowerCase())) return false;
-        if (f === 'Russell Group') return u.tier === 'Russell Group';
-        if (f === 'London') return u.tier === 'London' || u.city.toLowerCase().includes('london');
-        if (f === 'MOI Friendly') return u.moi;
-        if (f === 'Jan Intake') return u.intakes.includes('Jan');
-        if (f === 'May Intake') return u.intakes.includes('May');
-        return true;
-      }),
-    [q, f],
-  );
+  const list = useMemo(() => {
+    const filtered = universities.filter((u) => {
+      const text = `${u.name} ${u.city} ${u.courses.join(' ')}`.toLowerCase();
+      if (q && !text.includes(q.toLowerCase())) return false;
+      if (f === 'Russell Group') return u.tier === 'Russell Group';
+      if (f === 'London') return u.tier === 'London' || u.city.toLowerCase().includes('london');
+      if (f === 'MOI Friendly') return u.moi;
+      if (f === 'Jan Intake') return u.intakes.includes('Jan');
+      if (f === 'May Intake') return u.intakes.includes('May');
+      return true;
+    });
+    if (sort === 'tuition-asc') {
+      return [...filtered].sort((a, b) => minTuition(a.tuition) - minTuition(b.tuition));
+    }
+    if (sort === 'az') {
+      return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return filtered;
+  }, [q, f, sort]);
 
   return (
     <div>
@@ -74,20 +86,36 @@ export default function UniversityExplorer() {
           ))}
         </div>
       </search>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
-        <p aria-live="polite">{list.length} universities shown</p>
-        {(q || f !== 'All') && (
-          <button
-            type="button"
-            onClick={() => {
-              setQ('');
-              setF('All');
-            }}
-            className="text-xs font-semibold text-crimson hover:underline"
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500">
+        <div className="flex flex-wrap items-center gap-3">
+          <p aria-live="polite">{list.length} universities shown</p>
+          {(q || f !== 'All' || sort !== 'featured') && (
+            <button
+              type="button"
+              onClick={() => {
+                setQ('');
+                setF('All');
+                setSort('featured');
+              }}
+              className="text-xs font-semibold text-crimson hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+        <label className="inline-flex items-center gap-2 text-xs font-semibold text-navy">
+          <span>Sort:</span>
+          <select
+            aria-label="Sort universities"
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortMode)}
+            className="custom-select h-10 rounded-xl border border-slate-300 bg-white pl-3 text-xs font-semibold text-navy focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15"
           >
-            Clear filters
-          </button>
-        )}
+            <option value="featured">Featured</option>
+            <option value="tuition-asc">Lowest Tuition</option>
+            <option value="az">Name (A – Z)</option>
+          </select>
+        </label>
       </div>
       <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((u) => (
