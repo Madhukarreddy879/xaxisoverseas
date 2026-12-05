@@ -41,7 +41,7 @@ export default function Page() {
             <div>
               <h3 className="font-bold text-navy">Russell Group Universities</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                Research-intensive UK universities (Manchester, Birmingham, Leeds, Glasgow, Sheffield, Nottingham, Queen Mary, Cardiff) suited to 65%–70%+ graduates aiming for top global rankings and September entry.
+                Research-intensive UK universities (Manchester, Birmingham, Leeds, Glasgow, Newcastle, Sheffield, Nottingham, Queen Mary, Cardiff) suited to 65%–70%+ graduates aiming for top global rankings and September entry.
               </p>
             </div>
             <div>
