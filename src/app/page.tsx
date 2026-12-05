@@ -47,7 +47,7 @@ const why = [
 ];
 
 const stats = [
-  ['24+', 'UK Universities'],
+  [`${universities.length}+`, 'UK Universities'],
   ['3', 'Yearly Intakes'],
   ['Up to £10K', 'Scholarships'],
   ['100%', 'Free Counselling'],
@@ -191,7 +191,7 @@ export default function Home() {
             <p className="mt-1.5 text-sm text-slate-600">Russell Group and career-focused campuses popular with Hyderabad students.</p>
           </div>
           <Link href="/universities/" className="inline-flex items-center gap-1 text-sm font-semibold text-crimson hover:underline">
-            Explore all 24 universities <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            Explore all {universities.length} universities <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
         <div className="mt-7 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">

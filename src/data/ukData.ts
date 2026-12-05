@@ -1,44 +1,4 @@
-export type Tier = 'Russell Group' | 'London' | 'Career-Focused';
-export type Intake = 'Sep' | 'Jan' | 'May';
-
-export interface University {
-  name: string;
-  city: string;
-  tier: Tier;
-  intakes: Intake[];
-  moi: boolean;
-  tuition: string; // indicative yearly postgraduate fees
-  scholarship: string;
-  courses: string[];
-}
-
-// Fees and scholarships are indicative; always confirm with the university and X-Axis counsellor.
-export const universities: University[] = [
-  { name: 'University of Manchester', city: 'Manchester', tier: 'Russell Group', intakes: ['Sep'], moi: false, tuition: '£27,000 – £35,000', scholarship: 'Merit awards on selected courses', courses: ['Data Science', 'Engineering', 'Management'] },
-  { name: 'University of Birmingham', city: 'Birmingham', tier: 'Russell Group', intakes: ['Sep', 'Jan'], moi: false, tuition: '£26,000 – £32,000', scholarship: 'Up to £5,000 (Global Masters)', courses: ['Computer Science', 'Finance', 'Civil Engineering'] },
-  { name: 'University of Leeds', city: 'Leeds', tier: 'Russell Group', intakes: ['Sep'], moi: false, tuition: '£26,000 – £33,000', scholarship: 'Selected merit scholarships', courses: ['Business Analytics', 'Mechanical Engineering', 'Public Health'] },
-  { name: 'University of Glasgow', city: 'Glasgow', tier: 'Russell Group', intakes: ['Sep'], moi: false, tuition: '£25,000 – £30,000', scholarship: 'Up to £10,000 (Global Leader)', courses: ['Cyber Security', 'Accounting & Finance', 'Law'] },
-  { name: 'University of Sheffield', city: 'Sheffield', tier: 'Russell Group', intakes: ['Sep'], moi: false, tuition: '£25,000 – £31,000', scholarship: 'Merit awards available', courses: ['Data Science', 'Mechanical Engineering', 'Management'] },
-  { name: 'University of Nottingham', city: 'Nottingham', tier: 'Russell Group', intakes: ['Sep'], moi: false, tuition: '£26,000 – £33,000', scholarship: 'Selected merit scholarships', courses: ['Computer Science', 'Finance', 'Engineering'] },
-  { name: 'Queen Mary University of London', city: 'London', tier: 'Russell Group', intakes: ['Sep'], moi: false, tuition: '£27,000 – £34,000', scholarship: 'Merit awards on selected courses', courses: ['Artificial Intelligence', 'Banking & Finance', 'Law'] },
-  { name: 'Cardiff University', city: 'Cardiff', tier: 'Russell Group', intakes: ['Sep'], moi: false, tuition: '£23,000 – £28,000', scholarship: 'Up to £2,500 – £5,000', courses: ['Computing', 'Business', 'Civil Engineering'] },
-  { name: 'University of Westminster', city: 'London', tier: 'London', intakes: ['Sep', 'Jan'], moi: true, tuition: '£16,000 – £19,000', scholarship: 'Up to £3,000 – £5,000', courses: ['Data Science', 'Marketing', 'Construction Management'] },
-  { name: 'University of Greenwich', city: 'London', tier: 'London', intakes: ['Sep', 'Jan', 'May'], moi: true, tuition: '£15,000 – £18,000', scholarship: 'Up to £4,000', courses: ['Cyber Security', 'MBA', 'Project Management'] },
-  { name: 'University of East London', city: 'London', tier: 'London', intakes: ['Sep', 'Jan'], moi: true, tuition: '£15,000 – £17,000', scholarship: 'Up to £3,500', courses: ['Data Science', 'Business', 'Civil Engineering'] },
-  { name: 'Middlesex University London', city: 'London', tier: 'London', intakes: ['Sep', 'Jan'], moi: true, tuition: '£15,000 – £17,500', scholarship: 'Up to £3,000', courses: ['Computer Science', 'Finance', 'Public Health'] },
-  { name: 'Brunel University of London', city: 'London', tier: 'London', intakes: ['Sep', 'Jan'], moi: false, tuition: '£20,000 – £25,000', scholarship: 'Merit awards available', courses: ['Engineering', 'Data Science', 'Management'] },
-  { name: 'Kingston University London', city: 'London', tier: 'London', intakes: ['Sep', 'Jan'], moi: true, tuition: '£16,000 – £19,000', scholarship: 'Up to £3,000', courses: ['Computing', 'Business', 'Mechanical Engineering'] },
-  { name: 'Coventry University', city: 'Coventry', tier: 'Career-Focused', intakes: ['Sep', 'Jan', 'May'], moi: true, tuition: '£15,000 – £18,000', scholarship: 'Up to £3,000 – £5,000', courses: ['Automotive Engineering', 'Data Analytics', 'MBA'] },
-  { name: 'De Montfort University (DMU)', city: 'Leicester', tier: 'Career-Focused', intakes: ['Sep', 'Jan'], moi: true, tuition: '£15,000 – £17,000', scholarship: 'Up to £4,000', courses: ['Cyber Security', 'Business', 'Engineering'] },
-  { name: 'University of Hertfordshire', city: 'Hatfield', tier: 'Career-Focused', intakes: ['Sep', 'Jan'], moi: true, tuition: '£15,000 – £17,500', scholarship: 'Up to £3,000 – £5,000', courses: ['Artificial Intelligence', 'MBA', 'Aerospace'] },
-  { name: 'Northumbria University', city: 'Newcastle', tier: 'Career-Focused', intakes: ['Sep', 'Jan'], moi: true, tuition: '£17,000 – £20,000', scholarship: 'Up to £4,000', courses: ['Computer Science', 'Business', 'Construction'] },
-  { name: 'Aston University', city: 'Birmingham', tier: 'Career-Focused', intakes: ['Sep'], moi: false, tuition: '£20,000 – £24,000', scholarship: 'Up to £5,000 (selected)', courses: ['Business Analytics', 'Engineering', 'Pharmacy'] },
-  { name: 'Teesside University', city: 'Middlesbrough', tier: 'Career-Focused', intakes: ['Sep', 'Jan'], moi: true, tuition: '£14,000 – £16,500', scholarship: 'Up to £3,000', courses: ['Digital & Computing', 'Business', 'Engineering'] },
-  { name: 'Anglia Ruskin University', city: 'Cambridge / Chelmsford', tier: 'Career-Focused', intakes: ['Sep', 'Jan', 'May'], moi: true, tuition: '£15,000 – £17,000', scholarship: 'Up to £3,500', courses: ['Computer Science', 'MBA', 'Public Health'] },
-  { name: 'Ulster University', city: 'Belfast', tier: 'Career-Focused', intakes: ['Sep', 'Jan'], moi: true, tuition: '£15,000 – £17,500', scholarship: 'Up to £3,000', courses: ['Data Science', 'Business', 'Engineering'] },
-  { name: 'University of Strathclyde', city: 'Glasgow', tier: 'Career-Focused', intakes: ['Sep', 'Jan'], moi: false, tuition: '£22,000 – £26,000', scholarship: 'Merit awards available', courses: ['Engineering', 'Finance', 'Computer Science'] },
-  { name: 'Swansea University', city: 'Swansea', tier: 'Career-Focused', intakes: ['Sep', 'Jan'], moi: true, tuition: '£19,000 – £22,000', scholarship: 'Up to £5,000', courses: ['Computer Science', 'Civil Engineering', 'Management'] },
-];
+export { universities, type Intake, type Tier, type University } from './universities';
 
 export const courseStreams = [
   { title: 'Data Science & AI', query: 'Data', blurb: 'Analytics, machine learning & AI master\'s with placement options.' },

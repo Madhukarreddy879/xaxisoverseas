@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import CtaButton from '@/components/CtaButton';
 import { siteConfig } from '@/config/site';
+import { universities } from '@/data/ukData';
 
 export const metadata: Metadata = {
   title: 'About Us — UK Study Consultants in Hyderabad',
@@ -87,7 +88,7 @@ export default function Page() {
           <p className="mt-5 text-sm text-slate-600">
             Explore our{' '}
             <Link href="/universities/" className="font-semibold text-navy underline hover:text-crimson">
-              24 UK Partner Universities
+              {universities.length} UK Partner Universities
             </Link>{' '}
             or read our latest{' '}
             <Link href="/blog/" className="font-semibold text-navy underline hover:text-crimson">

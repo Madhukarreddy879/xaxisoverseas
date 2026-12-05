@@ -1,18 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import UniversityExplorer from '@/components/UniversityExplorer';
+import { universities } from '@/data/ukData';
+
+const count = universities.length;
 
 export const metadata: Metadata = {
   title: 'UK Universities — Russell Group & MOI',
   description:
-    'Explore 24 UK universities with September, January & May intakes, indicative tuition, scholarships & MOI-friendly options with X-Axis Overseas Hyderabad.',
+    `Explore ${count} UK universities with September, January & May intakes, indicative tuition, scholarships & MOI-friendly options with X-Axis Overseas Hyderabad.`,
   openGraph: {
     type: 'website',
     siteName: 'X-Axis Overseas',
     locale: 'en_IN',
     title: 'UK Universities — Russell Group & MOI',
     description:
-      'Explore 24 UK universities with September, January & May intakes, indicative tuition, scholarships & MOI-friendly options with X-Axis Overseas Hyderabad.',
+      `Explore ${count} UK universities with September, January & May intakes, indicative tuition, scholarships & MOI-friendly options with X-Axis Overseas Hyderabad.`,
     url: 'https://xaxisoverseas.com/universities/',
     images: [{ url: '/og-card.png', type: 'image/png', width: 1200, height: 630 }],
   },
@@ -25,7 +28,7 @@ export default function Page() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-serif text-3xl font-bold sm:text-4xl">UK Universities</h1>
           <p className="mt-3 max-w-2xl text-white/80">
-            Search and filter 24 UK universities across Russell Group, London, and career-focused campuses by intake, course, and MOI acceptance.
+            Search and filter {count} UK universities across Russell Group, London, and career-focused campuses by intake, course, and MOI acceptance.
           </p>
         </div>
       </section>

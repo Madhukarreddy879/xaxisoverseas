@@ -6,7 +6,7 @@ import { Search } from 'lucide-react';
 import { universities } from '@/data/ukData';
 import { useCounselling } from './CounsellingContext';
 
-const filters = ['All', 'Russell Group', 'London', 'MOI Friendly', 'May Intake'] as const;
+const filters = ['All', 'Russell Group', 'London', 'MOI Friendly', 'Jan Intake', 'May Intake'] as const;
 
 function QuerySync({ onQuery }: { onQuery: (q: string) => void }) {
   const searchParams = useSearchParams();
@@ -28,8 +28,9 @@ export default function UniversityExplorer() {
         const text = `${u.name} ${u.city} ${u.courses.join(' ')}`.toLowerCase();
         if (q && !text.includes(q.toLowerCase())) return false;
         if (f === 'Russell Group') return u.tier === 'Russell Group';
-        if (f === 'London') return u.city === 'London';
+        if (f === 'London') return u.tier === 'London' || u.city.toLowerCase().includes('london');
         if (f === 'MOI Friendly') return u.moi;
+        if (f === 'Jan Intake') return u.intakes.includes('Jan');
         if (f === 'May Intake') return u.intakes.includes('May');
         return true;
       }),
