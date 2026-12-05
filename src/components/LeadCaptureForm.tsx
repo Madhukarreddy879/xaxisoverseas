@@ -29,6 +29,7 @@ export default function LeadCaptureForm({
   prefill?: Prefill;
 }) {
   const [done, setDone] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [deliveryFallback, setDeliveryFallback] = useState(false);
   const [summary, setSummary] = useState('');
@@ -37,8 +38,9 @@ export default function LeadCaptureForm({
   const full = variant === 'full';
   const defaultTarget = prefill?.target || [prefill?.university, prefill?.course].filter(Boolean).join(' - ');
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
     const fd = new FormData(e.currentTarget);
     const data: Record<string, string> = {};
     fd.forEach((v, k) => (data[k] = String(v).trim()));
@@ -49,29 +51,9 @@ export default function LeadCaptureForm({
       return;
     }
     setError('');
-    setDeliveryFallback(false);
+    setSubmitting(true);
     data.source = prefill?.source || 'website';
     const pagePath = window.location.pathname;
-    fetch('/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-      keepalive: true,
-    })
-      .then(async (res) => {
-        if (!res.ok) {
-          setDeliveryFallback(true);
-          return;
-        }
-        trackEvent('generate_lead', {
-          form_source: data.source,
-          intake: data.intake || 'unspecified',
-          page_path: pagePath,
-        });
-        const body = (await res.json().catch(() => null)) as { emailSent?: boolean } | null;
-        if (body && body.emailSent === false) setDeliveryFallback(true);
-      })
-      .catch(() => setDeliveryFallback(true));
     const lines = [
       'Hi X-Axis, I would like free UK study counselling.',
       `Name: ${data.name}`,
@@ -84,6 +66,32 @@ export default function LeadCaptureForm({
       data.notes && `Notes: ${data.notes}`,
     ].filter(Boolean);
     setSummary(lines.join('\n'));
+
+    let fallback = false;
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        keepalive: true,
+      });
+      if (!res.ok) {
+        fallback = true;
+      } else {
+        trackEvent('generate_lead', {
+          form_source: data.source,
+          intake: data.intake || 'unspecified',
+          page_path: pagePath,
+        });
+        const body = (await res.json().catch(() => null)) as { delivered?: boolean; emailSent?: boolean } | null;
+        if (body && (body.delivered ?? body.emailSent) === false) fallback = true;
+      }
+    } catch {
+      fallback = true;
+    }
+
+    setDeliveryFallback(fallback);
+    setSubmitting(false);
     setDone(true);
   }
 
@@ -120,6 +128,7 @@ export default function LeadCaptureForm({
   return (
     <form action="/api/lead" method="POST" onSubmit={onSubmit} className="space-y-3">
       <input id={`${uid}-hp`} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <input type="hidden" name="source" value={prefill?.source || 'website'} />
       {prefill?.notes && <input type="hidden" name="notes" value={prefill.notes} />}
       {!full && prefill?.qualification && <input type="hidden" name="qualification" value={prefill.qualification} />}
       {!full && prefill?.english && <input type="hidden" name="english" value={prefill.english} />}
@@ -233,9 +242,10 @@ export default function LeadCaptureForm({
       )}
       <button
         type="submit"
-        className="min-h-[48px] w-full rounded-xl bg-crimson px-4 py-3 font-semibold text-white shadow-sm transition hover:bg-crimson-dark"
+        disabled={submitting}
+        className="min-h-[48px] w-full rounded-xl bg-crimson px-4 py-3 font-semibold text-white shadow-sm transition hover:bg-crimson-dark disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Book Free UK Counselling
+        {submitting ? 'Submitting…' : 'Book Free UK Counselling'}
       </button>
       <p className="text-center text-xs text-slate-500">100% free • No spam • Reply within 1 working day</p>
     </form>

@@ -20,7 +20,13 @@ export function corsFor(request) {
 const json = (request, body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...corsFor(request) },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+      ...corsFor(request),
+    },
   });
 
 // Trim, cap length, strip leading spreadsheet-formula characters.
@@ -179,7 +185,7 @@ export async function onRequestPost(context) {
   for (const f of FIELDS) lead[f] = clean(data[f], f === 'notes' ? 500 : 200, f === 'notes');
 
   const digits = lead.phone.replace(/\D/g, '');
-  if (!lead.name || digits.length < 10 || digits.length > 15 || /^0+$/.test(digits)) {
+  if (!lead.name || digits.length < 10 || digits.length > 15 || /^(\d)\1+$/.test(digits)) {
     return json(request, { ok: false, error: 'Name and valid phone are required' }, 400);
   }
   lead.phone = digits;
@@ -187,21 +193,24 @@ export async function onRequestPost(context) {
   const receivedAt = new Date().toISOString();
   const url = context.env && context.env.LEAD_WEBHOOK_URL;
   const sendWebhook = async () => {
-    if (!url) return;
+    if (!url) return false;
     try {
-      await fetch(url, {
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...lead, receivedAt, site: 'xaxisoverseas.com' }),
         signal: AbortSignal.timeout(8000),
       });
+      return res.ok;
     } catch {
       // Never fail the visitor because of a webhook problem
+      return false;
     }
   };
-  const [emailSent] = await Promise.all([sendZeptoMail(context.env, lead, receivedAt), sendWebhook()]);
+  const [emailSent, webhookSent] = await Promise.all([sendZeptoMail(context.env, lead, receivedAt), sendWebhook()]);
+  const delivered = emailSent || webhookSent;
   if (isFormPost) {
     return Response.redirect(new URL('/contact/?submitted=1', request.url).toString(), 303);
   }
-  return json(request, { ok: true, emailSent, receivedAt });
+  return json(request, { ok: true, emailSent, delivered, receivedAt });
 }

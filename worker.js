@@ -5,7 +5,13 @@ import { corsFor, onRequestOptions, onRequestPost } from './functions/api/lead.j
 const jsonResponse = (request, body, status) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...corsFor(request) },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+      ...corsFor(request),
+    },
   });
 
 export default {

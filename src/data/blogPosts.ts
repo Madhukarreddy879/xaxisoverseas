@@ -868,7 +868,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Indicative Affordable UK Universities & Scholarships (2027)',
         paragraphs: [
-          'Compare indicative postgraduate tuition bands and common international bursaries across high-ROI UK campuses (browse all 24 options in our [UK Universities Directory](/universities/) and always verify intake-specific fees before applying):',
+          'Compare indicative postgraduate tuition bands and common international bursaries across high-ROI UK campuses (browse all options in our [UK Universities Directory](/universities/) and always verify intake-specific fees before applying):',
         ],
         table: {
           caption: 'Indicative Affordable UK Universities for Indian Students (2027)',

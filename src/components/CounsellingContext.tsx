@@ -94,9 +94,9 @@ export function CounsellingProvider({ children }: { children: React.ReactNode })
           <div className="p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h1 id="counselling-modal-title" className="text-xl font-bold text-navy">
+                <h2 id="counselling-modal-title" className="text-xl font-bold text-navy">
                   Book Free UK Counselling
-                </h1>
+                </h2>
                 <p className="mt-0.5 text-sm text-slate-600">
                   {prefill?.university
                     ? `Interested in ${prefill.university} — get a free eligibility & scholarship check.`
